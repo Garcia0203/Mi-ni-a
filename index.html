@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi niña...</title>
+<style>
+html,body{margin:0;height:100%;font-family:Arial,sans-serif;overflow:hidden}
+body{
+background:url('fondo.jpg') center/cover no-repeat fixed;
+display:flex;align-items:center;justify-content:center;
+}
+body:before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(2px)}
+.card{position:relative;z-index:1;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);padding:30px;border-radius:24px;color:#fff;text-align:center;max-width:360px}
+h1{font-size:2rem}
+button{padding:12px 24px;border:none;border-radius:30px;font-size:18px;margin:10px;cursor:pointer}
+#si{background:#ff4f8b;color:#fff}
+#no{background:#fff}
+.heart{position:fixed;color:#ff7aa8;animation:up 5s linear forwards}
+@keyframes up{from{transform:translateY(100vh)}to{transform:translateY(-10vh);opacity:0}}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>💖 Mi niña...<br>¿Puedo volver a ser tu novio? 💖</h1>
+<p>No puedo cambiar el pasado, pero sí demostrarte con hechos todo lo que siento por ti. ¿Me darías otra oportunidad? ❤️</p>
+<button id="si">Sí ❤️</button>
+<button id="no">No 🙈</button>
+</div>
+<script>
+const no=document.getElementById('no');
+no.onmouseover=()=>{no.style.position='fixed';no.style.left=Math.random()*(innerWidth-90)+'px';no.style.top=Math.random()*(innerHeight-50)+'px';}
+setInterval(()=>{
+let h=document.createElement('div');
+h.className='heart';h.textContent='❤️';
+h.style.left=Math.random()*100+'vw';
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+},300);
+document.getElementById('si').onclick=()=>{
+document.body.innerHTML=`<div style="height:100%;display:flex;align-items:center;justify-content:center;color:white;text-align:center;background:rgba(0,0,0,.65)">
+<div><h1>💖 ¡Gracias por decir que sí! 💖</h1><h2>Prometo cuidarte, respetarte y hacerte sonreír cada día. ❤️🌹</h2></div></div>`;
+}
+</script>
+</body>
+</html>
